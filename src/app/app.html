@@ -15,4 +15,6 @@
             <app-user [id]="user[3].id" [name]="user[3].name" [avatar]="user[3].avatar" (userSelected)="onSelect($event)"/>
         </li>
     </ul>
+    
+    <app-tasks [selectedUser]="userSelected.name" />
 </main>
