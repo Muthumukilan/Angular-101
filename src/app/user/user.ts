@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, computed, EventEmitter, input, Input, Output, signal } from '@angular/core';
 import { DUMMY_USERS } from '../../dummy-users';
 
 @Component({
@@ -10,6 +10,7 @@ import { DUMMY_USERS } from '../../dummy-users';
 export class User {
 
   @Input({required:true}) name!:string;
+  // name = input();
   @Input() avatar!:string;
   @Input() id!:string;
   @Output() userSelected = new EventEmitter();
