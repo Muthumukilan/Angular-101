@@ -13,7 +13,8 @@ import { Tasks } from "./tasks/tasks";
 })
 export class App {
   user = DUMMY_USERS
-  selectedUser : string = "id"
+  selectedUser ?: string ;
+
 
   get userSelected(){
    return this.user.find((users)=>users.id === this.selectedUser)!;
