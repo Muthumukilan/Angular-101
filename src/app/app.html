@@ -2,13 +2,17 @@
 
 <main>
     <ul id="users">
-        @for (us of user; track $index) {
+        <!-- @for (us of user; track $index) {
             <li>
                 <app-user [users]="us" 
-                
                 (userSelected)="onSelect($event)"/>
             </li>
-        }
+        } -->
+
+        <li *ngFor="let us of user">
+                <app-user [users]="us" 
+                (userSelected)="onSelect($event)"/>
+        </li>
         
         <!-- <li>
             <app-user [users]="user[1]" [id]="user[1].id" [name]="user[1].name" [avatar]="user[1].avatar" (userSelected)="onSelect($event)"/>
@@ -20,11 +24,16 @@
             <app-user [users]="user[3]" [id]="user[3].id" [name]="user[3].name" [avatar]="user[3].avatar" (userSelected)="onSelect($event)"/>
         </li> -->
     </ul>
-    @if (userSelected) {
+    <!-- @if (userSelected) {
         <app-tasks [selectedUser]="userSelected.name" />
     }
     @else {
         <h2>pls select any user</h2>
-    }
-    
+    } -->
+    <div *ngIf="userSelected else loginBlock" >
+        <app-tasks [selectedUser]="userSelected.name" />
+    </div>
+    <ng-template #loginBlock>
+       pls select any user
+    </ng-template>
 </main>
