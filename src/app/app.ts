@@ -15,20 +15,12 @@ import { CommonModule } from '@angular/common';
 export class App {
   user = DUMMY_USERS
   selectedUser ?: string ;
-
-
   get userSelected(){
    return this.user.find((users)=>users.id === this.selectedUser)!;
   }
-  
-
 
   onSelect(id: string) {
     this.selectedUser = id;
   }
-
-
   protected title = 'angular-101';
-  
-
 }

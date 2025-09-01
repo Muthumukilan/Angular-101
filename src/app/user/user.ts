@@ -20,7 +20,7 @@ export class User {
   // @Input() id!:string;
 
   @Input() users!:users;
-
+  @Input() selected!:boolean;
   @Output() userSelected = new EventEmitter();
   imagePath = computed(()=> "users/"+this.users.avatar)  
   onSelect() {

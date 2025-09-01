@@ -1,5 +1,5 @@
 <div>
-    <button (click)="onSelect()">
+    <button [class.active]="selected" (click)="onSelect()">
         <img [src]="imagePath()"/>
         <span>{{users.name}}</span>
         <!-- <span>{{name()}}</span> -->

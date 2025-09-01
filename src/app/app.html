@@ -2,9 +2,10 @@
 
 <main>
     <ul id="users">
-        @for (us of user; track $index) {
+        @for (us of user; track us.id) {
             <li>
                 <app-user [users]="us" 
+                [selected]="us.id===selectedUser"
                 (userSelected)="onSelect($event)"/>
             </li>
         }
@@ -15,7 +16,7 @@
         </li> -->
     </ul>
     @if (userSelected) {
-        <app-tasks [selectedUser]="userSelected.name" />
+        <app-tasks [userId]="userSelected.id" [selectedUser]="userSelected.name" />
     }
     @else {
         <h2>pls select any user</h2>

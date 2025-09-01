@@ -1,1 +1,21 @@
-<h1>{{selectedUser}}</h1>
+@if (isAddSelected) {
+    <app-add-new-task (addingTask)="addingNewTask($event)" (cancel)="onCancel()" />
+}
+<section id="tasks">
+    <header>
+        <h1>{{selectedUser}}'s Tasks</h1>
+        <menu>
+            <button (click)="onAddTaskSelected()">Add Task</button>
+        </menu>
+    </header>
+
+    <ul>
+        @for (task of selectedUserTask; track $index) {
+            <li>
+            <app-task [taskDetal]="task" (completed)="onCompleted($event)"></app-task>
+        </li>
+        }
+        
+    </ul>
+</section>
+
